@@ -1,0 +1,28 @@
+# values-platform.yaml — Nexus platform baseline
+# Maintained by Platform Engineering. Lives in nexus-infra.
+# Evaluation layer 2 of 4: overrides chart defaults, overridden by app values.
+# Contains Meridian Capital platform standards applied uniformly across
+# all Nexus deployments regardless of environment.
+
+api:
+  image:
+    pullPolicy: Always    # platform standard: always pull in cluster
+
+navConsumer:
+  image:
+    pullPolicy: Always
+
+cloudSqlProxy:
+  image:
+    repository: gcr.io/cloud-sql-connectors/cloud-sql-proxy
+    tag: "2.11.4"         # platform-managed proxy version — do not override in app
+
+serviceAccounts:
+  workload:
+    name: nexus-workload
+  cloudSqlProxy:
+    name: nexus-cloudsql-proxy
+
+# Kennari precedence test fixture — layer 2 of 4
+test:
+  testPrecedenceTag: "platform"
